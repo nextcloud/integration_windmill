@@ -7,7 +7,9 @@
 	  xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>integration_windmill</id>
 	<name>Windmill integration</name>
+	<name lang="ru">Интеграция с Windmill</name>
 	<summary>Windmill integration</summary>
+	<summary lang="ru">Интеграция с Windmill</summary>
 	<description><![CDATA[
 A seamless integration between Nextcloud and Windmill that allows you to automate workflows, sync data, and orchestrate processes with your standalone [Windmill](https://windmill.dev) instance.
 
@@ -27,6 +29,14 @@ This project bridges Nextcloud’s collaboration and file platform with Windmill
 
 More details on how to set this up in the [admin docs](https://docs.nextcloud.com/server/stable/admin_manual/windmill_workflows/index.html)
 ]]>	</description>
+	<description lang="ru">Подключает Nextcloud к собственному экземпляру [Windmill](https://windmill.dev) для синхронизации данных и автоматизации процессов.
+
+- Запускает процессы по событиям Nextcloud.
+- Выполняет действия непосредственно в Nextcloud.
+- Поддерживает вход с помощью временных токенов или паролей приложений.
+- Позволяет настраивать триггеры и действия, а также собирать процессы в интерфейсе Windmill.
+
+[Инструкция для администратора](https://docs.nextcloud.com/server/stable/admin_manual/windmill_workflows/index.html)</description>
 	<version>1.1.0</version>
 	<licence>agpl</licence>
 	<author mail="jana.peper@nextcloud.com">Jana Peper</author>
