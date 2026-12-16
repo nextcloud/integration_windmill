@@ -645,6 +645,91 @@ class ApiController extends OCSController {
 			];
 		}
 
+		if (class_exists('OCA\\Mail\\Events\\MessageSentEvent')) {
+			$events[] = [
+				'name' => 'MessageSentEvent',
+				'description' => 'A mail has been sent',
+				'path' => "OCA\Mail\Events\MessageSentEvent",
+				'parameters' => [
+					'user' => ['uid' => 'string', 'displayName' => 'string'],
+					'time' => 'int',
+					'event' => [
+						'class' => 'string',
+						'accountId' => 'int',
+						'inReplyToMessageId' => 'int',
+						'sendAt' => 'int',
+						'subject' => 'string',
+					],
+				],
+			];
+		}
+
+		if (class_exists('OCA\\Mail\\Events\\MessageDeletedEvent')) {
+			$events[] = [
+				'name' => 'MessageDeletedEvent',
+				'description' => 'A mail has been deleted',
+				'path' => "OCA\Mail\Events\MessageDeletedEvent",
+				'parameters' => [
+					'user' => ['uid' => 'string', 'displayName' => 'string'],
+					'time' => 'int',
+					'event' => [
+						'class' => 'string',
+						'accountId' => 'int',
+						'mailboxId' => 'int',
+						'uid' => 'int',
+					],
+				],
+			];
+		}
+
+		if (class_exists('OCA\\Mail\\Events\\MessageFlaggedEvent')) {
+			$events[] = [
+				'name' => 'MessageFlaggedEvent',
+				'description' => 'A mail has been flagged',
+				'path' => "OCA\Mail\Events\MessageFlaggedEvent",
+				'parameters' => [
+					'user' => ['uid' => 'string', 'displayName' => 'string'],
+					'time' => 'int',
+					'event' => [
+						'class' => 'string',
+						'accountId' => 'int',
+						'flag' => 'string',
+						'mailboxId' => 'int',
+						'messageId' => 'int',
+						'set' => 'bool',
+						'uid' => 'int',
+					],
+				],
+			];
+		}
+
+		if (class_exists('OCA\\Mail\\Events\\NewMessageReceivedEvent')) {
+			$events[] = [
+				'name' => 'NewMessageReceivedEvent',
+				'description' => 'A new mail has been received',
+				'path' => "OCA\Mail\Events\NewMessageReceivedEvent",
+				'parameters' => [
+					'user' => ['uid' => 'string', 'displayName' => 'string'],
+					'time' => 'int',
+					'event' => [
+						'class' => 'string',
+						'messageUri' => 'string',
+						'message' => [
+							'accountId' => 'int',
+							'inReplyToRfcMessageId' => 'int',
+							'mailboxId' => 'int',
+							'messageId' => 'string',
+							'messageUri' => 'string',
+							'rfcMessageId' => 'int',
+							'sentAt' => 'int',
+							'subject' => 'string',
+							'threadRootId' => 'string',
+						]
+					],
+				],
+			];
+		}
+
 
 		return new DataResponse(json_encode($events), Http::STATUS_OK);
 	}
