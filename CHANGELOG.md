@@ -12,7 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## 1.2.0 - 2026-12-16
+## 2.0.0 - 2026-12-16
+
+### Breaking change
+- dropped support for NC<35
 
 ### Added
 - NC36 support
